@@ -440,3 +440,134 @@ footer {
         max-width: 350px;
     }
 }
+
+
+/* DAY AND NIGHT ATMOSPHERE */
+
+.town-controls {
+    padding: 20px;
+}
+
+.time-button {
+    border: none;
+    border-radius: 30px;
+    padding: 11px 24px;
+    background: #e4d9ee;
+    color: #66566f;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.time-button:hover {
+    transform: translateY(-3px);
+}
+
+.town-clock {
+    position: absolute;
+    top: 18px;
+    left: 22px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    color: #776e69;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.night-stars {
+    position: absolute;
+    inset: 0;
+    display: none;
+    color: #fff5c9;
+    font-size: 1.3rem;
+}
+
+.night-stars span {
+    position: absolute;
+}
+
+.night-stars span:nth-child(1) { top: 25%; left: 20%; }
+.night-stars span:nth-child(2) { top: 55%; left: 35%; }
+.night-stars span:nth-child(3) { top: 20%; left: 55%; }
+.night-stars span:nth-child(4) { top: 65%; left: 70%; }
+.night-stars span:nth-child(5) { top: 35%; left: 85%; }
+.night-stars span:nth-child(6) { top: 75%; left: 12%; }
+
+.moon {
+    display: none;
+    position: absolute;
+    top: 35px;
+    right: 15%;
+    color: #fff1c6;
+    font-size: 4rem;
+}
+
+body.night-mode {
+    background: #222b40;
+    color: #f3e8d9;
+}
+
+body.night-mode .welcome h1,
+body.night-mode .section-heading h2 {
+    color: #f3e8d9;
+}
+
+body.night-mode .subtitle,
+body.night-mode .section-heading > p:last-child {
+    color: #c0b5c8;
+}
+
+body.night-mode .sky {
+    background: linear-gradient(#27324e, #55516b);
+}
+
+body.night-mode .sun {
+    display: none;
+}
+
+body.night-mode .moon,
+body.night-mode .night-stars {
+    display: block;
+}
+
+body.night-mode .cloud {
+    opacity: 0.25;
+}
+
+body.night-mode .sky-note {
+    color: #f2e6d1;
+}
+
+body.night-mode .town-scene {
+    background: linear-gradient(#65745f, #435b50);
+}
+
+body.night-mode .residents {
+    color: #f3e8d9;
+}
+
+body.night-mode .resident-card {
+    background: #38445a;
+    border-color: #4d596d;
+}
+
+body.night-mode .resident-card h3 {
+    color: #f3e8d9;
+}
+
+body.night-mode .resident-description {
+    color: #d0c5c8;
+}
+
+body.night-mode .story-panel {
+    background: #4c4660;
+    color: #f5eafa;
+}
+
+body.night-mode footer {
+    color: #c0b5c8;
+}

@@ -79,3 +79,28 @@ document.querySelectorAll(".talk-button").forEach(button => {
         });
     });
 });
+
+
+/* DAY AND NIGHT TOGGLE */
+
+const timeToggle = document.querySelector("#time-toggle");
+const townTime = document.querySelector("#town-time");
+const townWeather = document.querySelector("#town-weather");
+
+let isNight = false;
+
+timeToggle.addEventListener("click", () => {
+    isNight = !isNight;
+
+    document.body.classList.toggle("night-mode", isNight);
+
+    if (isNight) {
+        townTime.textContent = "8:30 PM";
+        townWeather.textContent = "☾ A peaceful evening";
+        timeToggle.textContent = "☀ Visit during the day";
+    } else {
+        townTime.textContent = "10:00 AM";
+        townWeather.textContent = "☀ A lovely day";
+        timeToggle.textContent = "🌙 Visit at night";
+    }
+});
