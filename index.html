@@ -2,163 +2,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Tiny Town ✿</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a9d9ed">
+  <title>A Tiny Town ✿</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <main id="game">
+    <div class="sky">
+      <div class="sun"></div>
+      <div class="moon"></div>
+      <div class="cloud cloud-one"></div>
+      <div class="cloud cloud-two"></div>
+      <div class="cloud cloud-three"></div>
+      <div class="distant-hills"></div>
+    </div>
 
-    <header class="welcome">
-        <p class="eyebrow">A LITTLE PLACE TO SLOW DOWN</p>
-        <h1>A Tiny Town <span>✿</span></h1>
-        <p class="subtitle">Take a breath. Stay a little.</p>
+    <div class="topbar">
+      <div class="brand">✿ A Tiny Town <span>A little place to slow down.</span></div>
+      <div class="controls">
+        <button id="time-toggle" title="Change time">☾ Evening</button>
+        <button id="weather-toggle" title="Change weather">☀ Sunny</button>
+        <button id="music-toggle" title="Toggle ambient music">♫ Music off</button>
+      </div>
+    </div>
 
-<div class="town-controls">
-    <button id="time-toggle" class="time-button">
-        🌙 Visit at night
-    </button>
-</div>
+    <div class="location-label" id="location-label">Somewhere in the neighbourhood</div>
 
-    </header>
+    <div class="viewport" id="viewport">
+      <div class="world" id="world">
+        <div class="backdrop"></div>
+        <div class="far-houses">
+          <div class="far-house fh1"></div>
+          <div class="far-house fh2"></div>
+          <div class="far-house fh3"></div>
+          <div class="far-house fh4"></div>
+          <div class="far-house fh5"></div>
+        </div>
 
-    <main class="town">
-        <section class="sky">
-            <div class="sun"></div>
-            <div class="cloud cloud-one">☁</div>
-            <div class="cloud cloud-two">☁</div>
-            <p class="sky-note">Somewhere, in a quiet little corner...</p>
+        <div class="ground"></div>
+        <div class="road"><div class="road-lines"></div></div>
+        <div class="sidewalk"></div>
 
-<div class="town-clock">
-    <span id="town-time">10:00 AM</span>
-    <span id="town-weather">☀ A lovely day</span>
-</div>
-
-<div class="night-stars" id="night-stars">
-    <span>✦</span>
-    <span>✧</span>
-    <span>✦</span>
-    <span>✧</span>
-    <span>✦</span>
-    <span>✧</span>
-</div>
-
-<div class="moon">☾</div>
-
+        <section class="place apartment" data-place="apartment">
+          <button class="building building-apartment" data-place="apartment">
+            <span class="roof"></span><span class="building-name">LITTLE HOMES</span>
+            <span class="windows"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="door"></span><span class="steps"></span>
+          </button>
+          <span class="place-sign">The apartments</span>
         </section>
 
-        
-<section class="town-scene">
+        <section class="place bakery" data-place="bakery">
+          <button class="building building-bakery" data-place="bakery">
+            <span class="awning">THE LITTLE BAKERY</span>
+            <span class="bakery-window"></span><span class="bakery-door"></span>
+            <span class="bakery-roof"></span>
+          </button>
+          <span class="place-sign">Fresh bread every day</span>
+        </section>
 
-    <div class="pathway"></div>
+        <section class="place flower-shop" data-place="flowers">
+          <button class="building building-flowers" data-place="flowers">
+            <span class="awning flower-awning">PETAL &amp; POSY</span>
+            <span class="shop-window"></span><span class="shop-door"></span>
+            <span class="flower-roof"></span>
+          </button>
+          <span class="place-sign">A little flower shop</span>
+        </section>
 
-    <div class="location bakery" data-place="bakery">
-        <div class="building">
-            <div class="roof"></div>
-            <div class="building-body">
-                <div class="windows">
-                    <span></span>
-                    <span></span>
-                </div>
-                <div class="door"></div>
-                <div class="sign">BAKERY</div>
-            </div>
-        </div>
-        <h2>The Little Bakery</h2>
-        <p>Something warm is baking.</p>
-        <button class="visit-button">Visit</button>
+        <section class="place park" data-place="park">
+          <button class="park-sign" data-place="park">THE QUIET PARK</button>
+          <div class="tree tree-one"><i></i><b></b></div>
+          <div class="tree tree-two"><i></i><b></b></div>
+          <div class="bench"></div>
+          <div class="pond"></div>
+          <span class="place-sign">Stay as long as you like</span>
+        </section>
+
+        <section class="place corner-house" data-place="corner">
+          <button class="building building-house" data-place="corner">
+            <span class="house-roof"></span><span class="house-window"></span>
+            <span class="house-door"></span>
+          </button>
+          <span class="place-sign">A quiet little home</span>
+        </section>
+
+        <div class="tree tree-three"><i></i><b></b></div>
+        <div class="tree tree-four"><i></i><b></b></div>
+        <div class="lamp lamp-one"></div>
+        <div class="lamp lamp-two"></div>
+        <div class="flower-patch">✿　✿　✿</div>
+
+        <button class="resident milo" data-character="milo" aria-label="Talk to Milo">
+          <span class="hair"></span><span class="head"></span><span class="body-shape"></span><span class="legs"></span>
+          <span class="resident-name">Milo</span>
+        </button>
+        <button class="resident poppy" data-character="poppy" aria-label="Talk to Poppy">
+          <span class="hair"></span><span class="head"></span><span class="body-shape"></span><span class="legs"></span>
+          <span class="resident-name">Poppy</span>
+        </button>
+        <button class="resident pip" data-character="pip" aria-label="Talk to Pip">
+          <span class="hair"></span><span class="head"></span><span class="body-shape"></span><span class="legs"></span>
+          <span class="resident-name">Pip</span>
+        </button>
+        <button class="resident june" data-character="june" aria-label="Talk to June">
+          <span class="hair"></span><span class="head"></span><span class="body-shape"></span><span class="legs"></span>
+          <span class="resident-name">June</span>
+        </button>
+
+        <div class="little-cat" title="A sleepy neighbourhood cat">🐈</div>
+        <div class="world-end">You have reached the end of this little street. ♡</div>
+      </div>
     </div>
 
-    <div class="location flower-shop" data-place="flowers">
-        <div class="building">
-            <div class="roof"></div>
-            <div class="building-body">
-                <div class="windows">
-                    <span></span>
-                    <span></span>
-                </div>
-                <div class="door"></div>
-                <div class="sign">FLOWERS</div>
-            </div>
-        </div>
-        <h2>Petal & Posy</h2>
-        <p>Flowers for no reason.</p>
-        <button class="visit-button">Visit</button>
+    <div class="bottom-hint">
+      <span>← →</span> or <span>A D</span> to wander
+      <span class="hint-divider">·</span>
+      Click on places and people
     </div>
 
-    <div class="location park" data-place="park">
-        <div class="park-tree">🌳</div>
-        <h2>The Quiet Park</h2>
-        <p>There's no rush here.</p>
-        <button class="visit-button">Visit</button>
+    <div class="dialogue" id="dialogue" aria-live="polite">
+      <button class="close-dialogue" id="close-dialogue" aria-label="Close">×</button>
+      <div class="dialogue-kicker">A LITTLE MOMENT</div>
+      <h2 id="dialogue-title">Welcome to our town</h2>
+      <p id="dialogue-message">Take your time. There's nowhere else you need to be.</p>
+      <button id="next-line" class="next-line" hidden>Say something else →</button>
     </div>
 
-    <div class="town-flower flower-one">✿</div>
-    <div class="town-flower flower-two">✿</div>
-    <div class="town-flower flower-three">✿</div>
-
-</section>
-
-
-<section class="residents">
-    <div class="section-heading">
-        <p class="eyebrow">YOUR LITTLE NEIGHBOURS</p>
-        <h2>People of the town</h2>
-        <p>They are always happy to see you.</p>
+    <div class="mobile-controls">
+      <button id="move-left" aria-label="Move left">←</button>
+      <button id="move-right" aria-label="Move right">→</button>
     </div>
+  </main>
 
-    <div class="resident-list">
-
-        <article class="resident-card">
-            <div class="resident-avatar milo">🐻</div>
-            <h3>Milo</h3>
-            <p class="personality">The thoughtful one</p>
-            <p class="resident-description">
-                Loves warm cinnamon rolls and watching clouds.
-            </p>
-            <button class="talk-button" data-character="milo">
-                Say hello
-            </button>
-        </article>
-
-        <article class="resident-card">
-            <div class="resident-avatar poppy">🐰</div>
-            <h3>Poppy</h3>
-            <p class="personality">The cheerful one</p>
-            <p class="resident-description">
-                Collects flowers and leaves little surprises.
-            </p>
-            <button class="talk-button" data-character="poppy">
-                Say hello
-            </button>
-        </article>
-
-        <article class="resident-card">
-            <div class="resident-avatar pip">🐸</div>
-            <h3>Pip</h3>
-            <p class="personality">The curious one</p>
-            <p class="resident-description">
-                Asks questions nobody thought to ask.
-            </p>
-            <button class="talk-button" data-character="pip">
-                Say hello
-            </button>
-        </article>
-
-    </div>
-</section>
-
-    </main>
-
-    <section class="story-panel" id="story-panel">
-        <p class="story-message">A little town is waiting to meet you.</p>
-    </section>
-
-    <footer>
-        <p>Made with a little bit of imagination ✿</p>
-    </footer>
-
-    <script src="script.js"></script>
+  <script src="script.js"></script>
+<script src="music.js"></script>
 </body>
 </html>
