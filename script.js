@@ -459,6 +459,33 @@ let targetDirection = 0;
 let lastTime = 0;
 
 let currentLocation = "";
+// ========================================
+// SKY PARALLAX
+// ========================================
+
+const parallaxLayers = [
+  {
+    elements: document.querySelectorAll(".sky .distant-hills"),
+    speed: 0.12
+  },
+  {
+    elements: document.querySelectorAll(".sky .cloud"),
+    speed: 0.22
+  },
+  {
+    elements: document.querySelectorAll(".sky .sun, .sky .moon"),
+    speed: 0.04
+  }
+];
+
+function updateParallax() {
+  parallaxLayers.forEach(layer => {
+    layer.elements.forEach(element => {
+      element.style.translate =
+        `${-cameraX * layer.speed}px 0`;
+    });
+  });
+}
 
 function setDirection(value) {
   targetDirection = value;
@@ -498,8 +525,10 @@ function moveWorld() {
   if (nextCamera === cameraX) return;
 
   cameraX = nextCamera;
+
   world.style.transform = `translate3d(${-cameraX}px, 0, 0)`;
 
+  updateParallax();
   updateLocation();
 }
 

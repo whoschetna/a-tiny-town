@@ -1436,3 +1436,104 @@ body.starry-night .resident-name {
     animation: none !important;
   }
 }
+
+/* ========================================
+   AMBIENT SKY LIFE — FLYING BIRDS
+======================================== */
+
+.bird-flock {
+  position: absolute;
+  z-index: 2;
+  left: -100px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  pointer-events: none;
+  animation: birds-fly 38s linear infinite;
+}
+
+.bird-flock-one {
+  top: 34%;
+  animation-duration: 42s;
+}
+
+.bird-flock-two {
+  top: 52%;
+  animation-duration: 55s;
+  animation-delay: -24s;
+  transform: scale(.75);
+  opacity: .7;
+}
+
+.bird {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 12px;
+}
+
+.bird::before,
+.bird::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  width: 12px;
+  height: 8px;
+  border-top: 2px solid #536d75;
+  border-radius: 50% 50% 0 0;
+  transform-origin: center bottom;
+  animation: bird-flap .55s ease-in-out infinite alternate;
+}
+
+.bird::before {
+  left: 0;
+  transform: rotate(25deg);
+}
+
+.bird::after {
+  right: 0;
+  transform: rotate(-25deg);
+}
+
+.bird:nth-child(2) {
+  transform: translateY(7px) scale(.85);
+}
+
+.bird:nth-child(3) {
+  transform: translateY(-3px) scale(.7);
+}
+
+@keyframes birds-fly {
+  from {
+    translate: -100px 0;
+  }
+  to {
+    translate: calc(100vw + 200px) 0;
+  }
+}
+
+@keyframes bird-flap {
+  from {
+    scale: 1 1;
+  }
+  to {
+    scale: 1 .35;
+  }
+}
+
+/* No birds during rain, snow or nighttime */
+body.rainy .bird-flock,
+body.snowy .bird-flock,
+body.starry-night .bird-flock {
+  opacity: 0;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .bird-flock,
+  .bird::before,
+  .bird::after {
+    animation: none !important;
+  }
+}
