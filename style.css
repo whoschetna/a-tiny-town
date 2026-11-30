@@ -107,20 +107,32 @@ button {
 .cloud-three { top: 17%; left: 78%; animation-duration: 65s; transform: scale(.7); }
 
 @keyframes drift {
-  from { translate: -150px 0; }
-  to { translate: calc(100vw + 200px) 0; }
+  from {
+    left: -150px;
+  }
+
+  to {
+    left: calc(100vw + 200px);
+  }
 }
 
 .distant-hills {
   position: absolute;
   left: -5%;
-  right: -5%;
   bottom: -2px;
+
+  width: 200%;
   height: 32%;
+
   background:
     radial-gradient(ellipse at 15% 100%, #b5d4a1 0 35%, transparent 36%),
     radial-gradient(ellipse at 48% 100%, #a9cc98 0 38%, transparent 39%),
     radial-gradient(ellipse at 85% 100%, #b7d6a3 0 35%, transparent 36%);
+
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  pointer-events: none;
+  will-change: translate;
 }
 
 /* TOP BAR */
@@ -1530,6 +1542,112 @@ body.starry-night .bird-flock {
 }
 
 /* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .bird-flock,
+  .bird::before,
+  .bird::after {
+    animation: none !important;
+  }
+}
+
+/* ========================================
+   SKY — PASSING BIRDS
+======================================== */
+
+.bird-flock {
+  position: absolute;
+  z-index: 3;
+  top: 34%;
+  left: -100px;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  opacity: .65;
+  pointer-events: none;
+
+  animation: birds-cross 48s linear infinite;
+  will-change: left, translate;
+}
+
+.bird-flock-two {
+  top: 49%;
+  animation-duration: 62s;
+  animation-delay: -25s;
+  transform: scale(.75);
+}
+
+.bird {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 14px;
+}
+
+.bird::before,
+.bird::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+
+  width: 12px;
+  height: 7px;
+
+  border-top: 2px solid #536d75;
+  border-radius: 50% 50% 0 0;
+
+  transform-origin: center bottom;
+  animation: bird-flap .8s ease-in-out infinite alternate;
+}
+
+.bird::before {
+  left: 0;
+  transform: rotate(20deg);
+}
+
+.bird::after {
+  right: 0;
+  transform: rotate(-20deg);
+  animation-delay: -.4s;
+}
+
+.bird:nth-child(2) {
+  transform: translateY(7px) scale(.8);
+}
+
+.bird:nth-child(3) {
+  transform: translateY(-4px) scale(.65);
+}
+
+@keyframes birds-cross {
+  from {
+    left: -100px;
+  }
+
+  to {
+    left: calc(100% + 100px);
+  }
+}
+
+@keyframes bird-flap {
+  from {
+    scale: 1 1;
+  }
+
+  to {
+    scale: 1 .35;
+  }
+}
+
+/* Birds rest during harsh weather and nighttime */
+
+body.rainy .bird-flock,
+body.snowy .bird-flock,
+body.starry-night .bird-flock {
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bird-flock,
   .bird::before,

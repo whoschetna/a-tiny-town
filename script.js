@@ -473,10 +473,22 @@ const parallaxLayers = [
     speed: 0.22
   },
   {
+    elements: document.querySelectorAll(".sky .bird-flock"),
+    speed: 0.16
+  },
+  {
     elements: document.querySelectorAll(".sky .sun, .sky .moon"),
     speed: 0.04
   }
 ];
+
+function updateParallax() {
+  parallaxLayers.forEach(layer => {
+    layer.elements.forEach(element => {
+      element.style.translate = `${-cameraX * layer.speed}px 0`;
+    });
+  });
+}
 
 function updateParallax() {
   parallaxLayers.forEach(layer => {
