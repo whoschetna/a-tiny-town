@@ -182,3 +182,261 @@ footer {
         padding-top: 40px;
     }
 }
+
+
+/* THE LITTLE NEIGHBOURHOOD */
+
+.town-scene {
+    position: relative;
+    min-height: 390px;
+    align-items: end;
+    overflow: hidden;
+    background: linear-gradient(
+        to bottom,
+        #dce6cf 0%,
+        #cbdcba 100%
+    );
+}
+
+.location {
+    position: relative;
+    z-index: 2;
+    background: transparent;
+    box-shadow: none;
+}
+
+.location:hover {
+    box-shadow: none;
+}
+
+.building {
+    position: relative;
+    width: 145px;
+    height: 155px;
+    margin: 0 auto 25px;
+}
+
+.building-body {
+    position: absolute;
+    bottom: 0;
+    width: 145px;
+    height: 112px;
+    border: 3px solid #9e806d;
+    border-radius: 7px 7px 2px 2px;
+    background: #f5d6b9;
+}
+
+.bakery .building-body {
+    background: #f3d5bc;
+}
+
+.flower-shop .building-body {
+    background: #e9d8e9;
+}
+
+.roof {
+    position: absolute;
+    top: 0;
+    left: -12px;
+    width: 169px;
+    height: 65px;
+    z-index: 2;
+    background: #c98578;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.flower-shop .roof {
+    background: #a78da9;
+}
+
+.windows {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 28px;
+}
+
+.windows span {
+    width: 27px;
+    height: 30px;
+    background: #b8d5d8;
+    border: 3px solid #9e806d;
+    border-radius: 10px 10px 2px 2px;
+}
+
+.door {
+    position: absolute;
+    bottom: 0;
+    left: 55px;
+    width: 34px;
+    height: 52px;
+    background: #a77c66;
+    border: 2px solid #8c6757;
+    border-radius: 12px 12px 0 0;
+}
+
+.sign {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #fff9e9;
+    color: #80685a;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.park-tree {
+    font-size: 7rem;
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0;
+}
+
+.pathway {
+    position: absolute;
+    z-index: 1;
+    bottom: -75px;
+    left: 10%;
+    width: 80%;
+    height: 130px;
+    border-radius: 50%;
+    background: #e8d7bb;
+    transform: rotate(-3deg);
+}
+
+.town-flower {
+    position: absolute;
+    z-index: 2;
+    color: #fff7e8;
+    font-size: 1.5rem;
+    animation: flower-sway 4s ease-in-out infinite;
+}
+
+.flower-one {
+    bottom: 30px;
+    left: 8%;
+}
+
+.flower-two {
+    bottom: 70px;
+    right: 9%;
+    animation-delay: -2s;
+}
+
+.flower-three {
+    top: 25px;
+    left: 48%;
+    color: #f6d5a7;
+}
+
+@keyframes flower-sway {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+}
+
+
+/* THE TOWN'S RESIDENTS */
+
+.residents {
+    padding: 65px 20px;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 2rem;
+    margin: 8px 0;
+}
+
+.section-heading > p:last-child {
+    color: #9d887b;
+}
+
+.resident-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.resident-card {
+    padding: 28px 18px;
+    border-radius: 22px;
+    background: #fffdf7;
+    border: 1px solid #f0e9dd;
+    transition: transform 0.3s ease;
+}
+
+.resident-card:hover {
+    transform: translateY(-6px);
+}
+
+.resident-avatar {
+    width: 95px;
+    height: 95px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    font-size: 3.4rem;
+}
+
+.milo {
+    background: #f5e1c9;
+}
+
+.poppy {
+    background: #f4dfe3;
+}
+
+.pip {
+    background: #dce9d1;
+}
+
+.resident-card h3 {
+    font-size: 1.35rem;
+}
+
+.personality {
+    margin: 5px 0 12px;
+    color: #bd918c;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.resident-description {
+    min-height: 45px;
+    color: #96877c;
+    font-size: 0.9rem;
+}
+
+.talk-button {
+    margin-top: 17px;
+    padding: 9px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #e4d9ee;
+    color: #66566f;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.talk-button:hover {
+    background: #d7c7e7;
+}
+
+@media (max-width: 650px) {
+    .resident-list {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+    }
+}
