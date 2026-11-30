@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#a9d9ed">
+  <meta name="description" content="A little neighbourhood to wander through and slow down.">
   <title>A Tiny Town ✿</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -14,23 +15,26 @@
       <div class="sun"></div>
       <div class="moon"></div>
       <div class="stars"></div>
-
       <div class="cloud cloud-one"></div>
       <div class="cloud cloud-two"></div>
       <div class="cloud cloud-three"></div>
-
       <div class="distant-hills"></div>
     </div>
 
     <div class="topbar">
-      <div class="brand">✿ A Tiny Town <span>A little place to slow down.</span></div>
+      <div class="brand">
+        ✿ A Tiny Town
+        <span>A little place to slow down.</span>
+      </div>
       <div class="controls">
         <button id="weather-toggle" title="Change atmosphere">☀ Sunny</button>
         <button id="music-toggle" title="Toggle ambient music">♫ Music off</button>
       </div>
     </div>
 
-    <div class="location-label" id="location-label">Somewhere in the neighbourhood</div>
+    <div class="location-label" id="location-label">
+      Somewhere in the neighbourhood
+    </div>
 
     <div class="viewport" id="viewport">
       <div class="world" id="world">
@@ -49,7 +53,7 @@
         <div class="sidewalk"></div>
 
         <section class="place apartment" data-place="apartment">
-          <button class="building building-apartment" data-place="apartment">
+          <button class="building building-apartment" data-place="apartment" aria-label="Visit Little Homes">
             <span class="roof"></span>
             <span class="building-name">LITTLE HOMES</span>
             <span class="windows"><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -60,7 +64,7 @@
         </section>
 
         <section class="place bakery" data-place="bakery">
-          <button class="building building-bakery" data-place="bakery">
+          <button class="building building-bakery" data-place="bakery" aria-label="Visit The Little Bakery">
             <span class="awning">THE LITTLE BAKERY</span>
             <span class="bakery-window"></span>
             <span class="bakery-door"></span>
@@ -70,7 +74,7 @@
         </section>
 
         <section class="place flower-shop" data-place="flowers">
-          <button class="building building-flowers" data-place="flowers">
+          <button class="building building-flowers" data-place="flowers" aria-label="Visit Petal and Posy">
             <span class="awning flower-awning">PETAL &amp; POSY</span>
             <span class="shop-window"></span>
             <span class="shop-door"></span>
@@ -81,15 +85,21 @@
 
         <section class="place park" data-place="park">
           <button class="park-sign" data-place="park">THE QUIET PARK</button>
-          <div class="tree tree-one"><i></i><b></b></div>
-          <div class="tree tree-two"><i></i><b></b></div>
-          <div class="bench"></div>
-          <div class="pond"></div>
+
+          <div class="tree tree-one" data-object="tree" role="button" tabindex="0" aria-label="Rustle the first park tree">
+            <i></i><b></b>
+          </div>
+          <div class="tree tree-two" data-object="tree" role="button" tabindex="0" aria-label="Rustle the second park tree">
+            <i></i><b></b>
+          </div>
+
+          <div class="bench" data-object="bench" role="button" tabindex="0" aria-label="Rest on the park bench"></div>
+          <div class="pond" data-object="pond" role="button" tabindex="0" aria-label="Look at the pond"></div>
           <span class="place-sign">Stay as long as you like</span>
         </section>
 
         <section class="place corner-house" data-place="corner">
-          <button class="building building-house" data-place="corner">
+          <button class="building building-house" data-place="corner" aria-label="Visit the quiet little home">
             <span class="house-roof"></span>
             <span class="house-window"></span>
             <span class="house-door"></span>
@@ -97,45 +107,47 @@
           <span class="place-sign">A quiet little home</span>
         </section>
 
-        <div class="tree tree-three"><i></i><b></b></div>
-        <div class="tree tree-four"><i></i><b></b></div>
-        <div class="lamp lamp-one"></div>
-        <div class="lamp lamp-two"></div>
-        <div class="flower-patch">✿　✿　✿</div>
+        <div class="tree tree-three" data-object="tree" role="button" tabindex="0" aria-label="Rustle the tree">
+          <i></i><b></b>
+        </div>
+        <div class="tree tree-four" data-object="tree" role="button" tabindex="0" aria-label="Rustle the tree">
+          <i></i><b></b>
+        </div>
+
+        <div class="lamp lamp-one" data-object="lamp" role="button" tabindex="0" aria-label="Switch the street lamp"></div>
+        <div class="lamp lamp-two" data-object="lamp" role="button" tabindex="0" aria-label="Switch the street lamp"></div>
+
+        <div class="flower-patch" data-object="flowers" role="button" tabindex="0" aria-label="Look at the little flowers">
+          ✿　✿　✿
+        </div>
 
         <button class="resident milo" data-character="milo" aria-label="Talk to Milo">
-          <span class="hair"></span>
-          <span class="head"></span>
-          <span class="body-shape"></span>
-          <span class="legs"></span>
+          <span class="hair"></span><span class="head"></span>
+          <span class="body-shape"></span><span class="legs"></span>
           <span class="resident-name">Milo</span>
         </button>
 
         <button class="resident poppy" data-character="poppy" aria-label="Talk to Poppy">
-          <span class="hair"></span>
-          <span class="head"></span>
-          <span class="body-shape"></span>
-          <span class="legs"></span>
+          <span class="hair"></span><span class="head"></span>
+          <span class="body-shape"></span><span class="legs"></span>
           <span class="resident-name">Poppy</span>
         </button>
 
         <button class="resident pip" data-character="pip" aria-label="Talk to Pip">
-          <span class="hair"></span>
-          <span class="head"></span>
-          <span class="body-shape"></span>
-          <span class="legs"></span>
+          <span class="hair"></span><span class="head"></span>
+          <span class="body-shape"></span><span class="legs"></span>
           <span class="resident-name">Pip</span>
         </button>
 
         <button class="resident june" data-character="june" aria-label="Talk to June">
-          <span class="hair"></span>
-          <span class="head"></span>
-          <span class="body-shape"></span>
-          <span class="legs"></span>
+          <span class="hair"></span><span class="head"></span>
+          <span class="body-shape"></span><span class="legs"></span>
           <span class="resident-name">June</span>
         </button>
 
-        <div class="little-cat" title="A sleepy neighbourhood cat">🐈</div>
+        <div class="little-cat" data-object="cat" role="button" tabindex="0" aria-label="Visit the sleepy neighbourhood cat">
+          🐈
+        </div>
 
         <div class="world-end">
           You have reached the end of this little street. ♡
@@ -146,7 +158,7 @@
     <div class="bottom-hint">
       <span>← →</span> or <span>A D</span> to wander
       <span class="hint-divider">·</span>
-      Click on places and people
+      Click on places, people and little things
     </div>
 
     <div class="dialogue" id="dialogue" aria-live="polite">

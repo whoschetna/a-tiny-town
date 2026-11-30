@@ -1372,3 +1372,67 @@ body.starry-night .resident-name {
     animation: none;
   }
 }
+
+/* ========================================
+   RESIDENT IDLE ANIMATIONS
+======================================== */
+
+/* Gentle breathing */
+.resident .body-shape {
+  transform-origin: center bottom;
+  animation: resident-breathe 3.8s ease-in-out infinite;
+}
+
+.resident.milo .body-shape { animation-delay: 0s; }
+.resident.poppy .body-shape { animation-delay: 0.7s; }
+.resident.pip .body-shape { animation-delay: 1.3s; }
+.resident.june .body-shape { animation-delay: 1.9s; }
+
+/* Tiny, relaxed head movement */
+.resident .head {
+  transform-origin: center bottom;
+  animation: resident-head-bob 5s ease-in-out infinite;
+}
+
+.resident.poppy .head { animation-delay: 1s; }
+.resident.pip .head { animation-delay: 2s; }
+.resident.june .head { animation-delay: 3s; }
+
+/* Occasional blink, triggered by JavaScript */
+.resident.is-blinking .head {
+  animation: resident-blink 150ms ease-in-out;
+}
+
+@keyframes resident-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.025); }
+}
+
+@keyframes resident-head-bob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-2px) rotate(1deg); }
+}
+
+@keyframes resident-blink {
+  0%, 100% { transform: scaleY(1); }
+  45%, 65% { transform: scaleY(0.82); }
+}
+
+/* The neighbourhood cat is peacefully resting */
+.little-cat {
+  animation: cat-idle 4s ease-in-out infinite;
+}
+
+@keyframes cat-idle {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.08); }
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  .resident .body-shape,
+  .resident .head,
+  .little-cat {
+    animation: none !important;
+  }
+}
