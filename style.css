@@ -866,137 +866,509 @@ button {
   display: none;
 }
 
-/* DAY AND NIGHT */
 
-body.night-mode .sky {
-  background: linear-gradient(#283957, #53617c);
+/* =========================================
+   A TINY TOWN — ATMOSPHERE SYSTEM
+========================================= */
+
+/* BASE ATMOSPHERE */
+
+.sun {
+  opacity: 1;
+  transition: opacity 1s, transform 1s;
 }
 
-body.night-mode .sun { opacity: 0; }
-body.night-mode .moon { opacity: 1; }
-body.night-mode .cloud { opacity: .22; }
-body.night-mode .distant-hills { filter: brightness(.48) saturate(.7); }
-body.night-mode .ground { background: #647c69; }
-
-body.night-mode .backdrop {
-  background: linear-gradient(to bottom, transparent 0 48%, #647c69 48% 100%);
+.moon {
+  opacity: 0;
+  transition: opacity 1s;
 }
 
-body.night-mode .far-houses { filter: brightness(.55); }
-body.night-mode .road { background: #687174; }
-body.night-mode .tree b { background: #4f795e; }
-body.night-mode .resident { filter: brightness(.8); }
+.stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #fff9d9 1.5px, transparent 2px),
+    radial-gradient(circle, #fff 1px, transparent 2px),
+    radial-gradient(circle, #ffe9ad 2px, transparent 3px);
+  background-size: 130px 120px, 190px 170px, 270px 220px;
+  background-position: 10px 20px, 70px 60px, 130px 10px;
+  transition: opacity 1s;
+}
 
-/* WEATHER */
+/* =========================================
+   SUNNY
+========================================= */
+
+body:not(.cloudy):not(.rainy):not(.snowy):not(.windy):not(.starry-night) .sky {
+  background: linear-gradient(#a9d9ed, #d7edf0);
+}
+
+body:not(.cloudy):not(.rainy):not(.snowy):not(.windy):not(.starry-night) .sun {
+  opacity: 1;
+}
+
+body:not(.cloudy):not(.rainy):not(.snowy):not(.windy):not(.starry-night) .moon {
+  opacity: 0;
+}
+
+body:not(.cloudy):not(.rainy):not(.snowy):not(.windy):not(.starry-night) .stars {
+  opacity: 0;
+}
+
+/* =========================================
+   CLOUDY
+========================================= */
+
+body.cloudy .sky {
+  background: linear-gradient(to bottom, #879eae, #b5c5c9 60%, #d6d9ce);
+}
+
+body.cloudy .sun {
+  opacity: .22;
+  filter: blur(4px);
+  box-shadow: 0 0 35px #fff3cf88;
+}
+
+body.cloudy .moon {
+  opacity: 0;
+}
+
+body.cloudy .cloud {
+  background: #e1e5e3;
+  opacity: .98;
+  animation-duration: 75s;
+}
+
+body.cloudy .cloud::before,
+body.cloudy .cloud::after {
+  background: #e1e5e3;
+}
+
+body.cloudy .distant-hills {
+  filter: saturate(.7) brightness(.9);
+}
+
+body.cloudy .ground {
+  background: #9eb18e;
+}
+
+/* =========================================
+   RAINY
+========================================= */
 
 body.rainy .sky {
-  background: linear-gradient(#8ba7b4, #bdcbd0);
+  background: linear-gradient(to bottom, #667f91, #9aafb8 65%, #c2ceca);
 }
 
-body.rainy .sun { opacity: .2; }
-body.rainy .cloud { opacity: 1; background: #e0e5e3; }
+body.rainy .sun,
+body.rainy .moon {
+  opacity: 0;
+}
+
+body.rainy .cloud {
+  background: #9baab1;
+  opacity: 1;
+  animation-duration: 90s;
+}
 
 body.rainy .cloud::before,
 body.rainy .cloud::after {
-  background: #e0e5e3;
+  background: #9baab1;
+}
+
+body.rainy #game::before {
+  content: "";
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    105deg,
+    transparent 0 18px,
+    #e2f1f355 19px 20px,
+    transparent 21px 34px
+  );
+  background-size: 80px 110px;
+  animation: rain-fall .45s linear infinite;
+}
+
+@keyframes rain-fall {
+  from { background-position: 0 0; }
+  to { background-position: -35px 110px; }
 }
 
 body.rainy .ground {
-  filter: saturate(.8);
+  background: #879f8d;
 }
 
-/* MOBILE */
-
-@media (max-width: 700px) {
-  .topbar {
-    top: 12px;
-    left: 12px;
-    right: 12px;
-    align-items: flex-start;
-  }
-
-  .brand { font-size: 16px; }
-
-  .brand span {
-    font-size: 9px;
-    margin-left: 19px;
-  }
-
-  .controls {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 5px;
-  }
-
-  .controls button {
-    padding: 7px 10px;
-    font-size: 10px;
-  }
-
-  .location-label {
-    top: 125px;
-    font-size: 10px;
-  }
-
-  .bottom-hint {
-    bottom: 16px;
-    font-size: 10px;
-  }
-
-  .mobile-controls {
-    position: absolute;
-    z-index: 15;
-    bottom: 65px;
-    left: 18px;
-    right: 18px;
-    display: flex;
-    justify-content: space-between;
-    pointer-events: none;
-  }
-
-  .mobile-controls button {
-    pointer-events: auto;
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    border: 2px solid #fff;
-    background: #fff9e9dd;
-    color: #596d62;
-    font-size: 24px;
-    box-shadow: 0 3px 12px #52634a33;
-  }
-
-  .dialogue {
-    bottom: 130px;
-  }
-
-  .dialogue.anchored {
-    width: min(290px, calc(100vw - 24px));
-    padding: 17px 18px;
-  }
-
-  .dialogue.anchored h2 { font-size: 17px; }
-
-  .dialogue.anchored p {
-    font-size: 12px;
-    line-height: 1.5;
-  }
-
-  .world { min-height: 480px; }
+body.rainy .road {
+  background: #78888b;
+  box-shadow: inset 0 12px 20px #d5e4e433;
 }
 
-@media (max-height: 560px) {
-  .building {
-    transform: scale(.78);
-    transform-origin: bottom left;
+body.rainy .pond {
+  background: #74b8c9;
+  animation: rainy-pond 2s ease-in-out infinite alternate;
+}
+
+@keyframes rainy-pond {
+  from { box-shadow: 0 0 0 #dff7ff00; }
+  to { box-shadow: 0 0 12px #dff7ff99; }
+}
+
+/* Raincoats */
+
+body.rainy .resident .body-shape {
+  background: #779ba5;
+  border-color: #536f7a;
+  border-radius: 16px 16px 9px 9px;
+}
+
+/* Umbrellas */
+
+body.rainy .resident::before {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  top: -20px;
+  left: -8px;
+  width: 78px;
+  height: 32px;
+  background: #d58d88;
+  border: 2px solid #775f56;
+  border-radius: 50% 50% 12% 12%;
+  clip-path: polygon(0 100%, 8% 45%, 25% 10%, 50% 0, 75% 10%, 92% 45%, 100% 100%, 85% 85%, 70% 100%, 50% 85%, 30% 100%, 15% 85%);
+}
+
+body.rainy .resident::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  top: 5px;
+  left: 29px;
+  width: 3px;
+  height: 48px;
+  background: #775f56;
+  border-radius: 5px;
+}
+
+body.rainy .resident-name {
+  background: #e6eff0;
+}
+
+/* =========================================
+   SNOWY
+========================================= */
+
+body.snowy .sky {
+  background: linear-gradient(to bottom, #9db6c8, #d0dce0 65%, #e9e9df);
+}
+
+body.snowy .sun {
+  opacity: .35;
+  background: #fff6db;
+  box-shadow: 0 0 45px #fff8d9aa;
+}
+
+body.snowy .moon {
+  opacity: 0;
+}
+
+body.snowy .cloud {
+  background: #f1f4f3;
+  opacity: .95;
+}
+
+body.snowy .cloud::before,
+body.snowy .cloud::after {
+  background: #f1f4f3;
+}
+
+body.snowy #game::before {
+  content: "";
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #fff 0 2px, transparent 3px),
+    radial-gradient(circle, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle, #fff 0 2.5px, transparent 3.5px);
+  background-size: 120px 140px, 170px 190px, 230px 210px;
+  background-position: 0 0, 50px 60px, 90px 20px;
+  animation: snowfall 7s linear infinite;
+}
+
+@keyframes snowfall {
+  from {
+    background-position: 0 -140px, 50px -190px, 90px -210px;
   }
-
-  .place { bottom: 17%; }
-
-  .resident {
-    transform: scale(.8);
-    transform-origin: bottom center;
+  to {
+    background-position: 35px 100vh, 90px 100vh, 125px 100vh;
   }
+}
 
-  .dialogue { bottom: 55px; }
+body.snowy .ground {
+  background: #e5e9df;
+  border-top-color: #f7f8f0;
+}
+
+body.snowy .road {
+  background: #aab8bb;
+  border-top-color: #eef0e8;
+}
+
+body.snowy .sidewalk {
+  background: #edf0e9;
+  border-color: #d7dedb;
+}
+
+body.snowy .distant-hills {
+  filter: brightness(1.2) saturate(.45);
+}
+
+body.snowy .tree b {
+  background: #9aaf9e;
+  box-shadow: 0 -8px 0 #f5f6ee;
+}
+
+/* Winter coats */
+
+body.snowy .resident .body-shape {
+  background: #b3c6d2;
+  border-color: #718895;
+  border-radius: 15px 15px 8px 8px;
+}
+
+body.snowy .resident .body-shape::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: -2px;
+  width: 48px;
+  height: 9px;
+  background: #f5e5c9;
+  border-radius: 5px;
+}
+
+/* Winter hats */
+
+body.snowy .resident .hair::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 4px;
+  width: 34px;
+  height: 17px;
+  background: #c98580;
+  border-radius: 50% 50% 5px 5px;
+  border-bottom: 4px solid #f7eee1;
+}
+
+body.snowy .resident .hair::after {
+  content: "";
+  position: absolute;
+  top: -17px;
+  left: 17px;
+  width: 8px;
+  height: 8px;
+  background: #f5e5c9;
+  border-radius: 50%;
+}
+
+/* =========================================
+   WINDY
+========================================= */
+
+body.windy .sky {
+  background: linear-gradient(to bottom, #91c4d6, #d1e4dd 65%, #dce5c7);
+}
+
+body.windy .sun {
+  opacity: .8;
+}
+
+body.windy .cloud {
+  animation-duration: 16s;
+}
+
+body.windy .cloud-two {
+  animation-duration: 21s;
+}
+
+body.windy .cloud-three {
+  animation-duration: 25s;
+}
+
+/* Hair blowing in the breeze */
+
+body.windy .resident .hair {
+  transform-origin: left bottom;
+  animation: hair-blow .8s ease-in-out infinite alternate;
+}
+
+body.windy .poppy .hair {
+  animation-duration: .65s;
+}
+
+@keyframes hair-blow {
+  from { transform: rotate(-3deg) skewX(0deg); }
+  to { transform: rotate(9deg) skewX(8deg); }
+}
+
+/* Swaying tree canopies */
+
+body.windy .tree b {
+  transform-origin: bottom center;
+  animation: tree-sway 2s ease-in-out infinite alternate;
+}
+
+body.windy .tree-two b {
+  animation-delay: -.8s;
+}
+
+body.windy .tree-four b {
+  animation-delay: -.4s;
+}
+
+@keyframes tree-sway {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(6deg); }
+}
+
+/* Moving leaves */
+
+body.windy #game::after {
+  content: "✿";
+  position: absolute;
+  z-index: 8;
+  top: 30%;
+  left: -40px;
+  color: #d7a66e;
+  font-size: 22px;
+  pointer-events: none;
+  text-shadow: 130px 80px #c8a879, 330px -50px #d7a66e,
+               560px 130px #b9a879, 780px -30px #d7a66e;
+  animation: leaves-blow 8s linear infinite;
+}
+
+@keyframes leaves-blow {
+  from { transform: translateX(-50px) translateY(0) rotate(0); }
+  to { transform: translateX(110vw) translateY(100px) rotate(360deg); }
+}
+
+/* Clothes moving in the wind */
+
+body.windy .resident .body-shape {
+  animation: clothes-flutter 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes clothes-flutter {
+  from { transform: skewX(-1deg); }
+  to { transform: skewX(2deg); }
+}
+
+/* =========================================
+   STARRY NIGHT
+========================================= */
+
+body.starry-night .sky {
+  background: linear-gradient(
+    to bottom,
+    #202d50 0%,
+    #39486b 55%,
+    #65758a 100%
+  );
+}
+
+body.starry-night .sun {
+  opacity: 0;
+}
+
+body.starry-night .moon {
+  opacity: 1;
+}
+
+body.starry-night .stars {
+  opacity: 1;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { filter: brightness(.7); }
+  to { filter: brightness(1.4); }
+}
+
+body.starry-night .cloud {
+  background: #69768c;
+  opacity: .3;
+}
+
+body.starry-night .cloud::before,
+body.starry-night .cloud::after {
+  background: #69768c;
+}
+
+body.starry-night .distant-hills {
+  filter: brightness(.4) saturate(.7);
+}
+
+body.starry-night .ground {
+  background: #526c61;
+  border-top-color: #425b51;
+}
+
+body.starry-night .backdrop {
+  background: linear-gradient(to bottom, transparent 0 48%, #526c61 48% 100%);
+}
+
+body.starry-night .far-houses {
+  filter: brightness(.45);
+}
+
+body.starry-night .road {
+  background: #515d64;
+}
+
+body.starry-night .tree b {
+  background: #42634e;
+}
+
+body.starry-night .resident {
+  filter: brightness(.8);
+}
+
+body.starry-night .lamp::before {
+  background: #ffe6a0;
+  box-shadow: 0 0 25px 8px #ffe6a077;
+}
+
+body.starry-night .building .windows i,
+body.starry-night .building .house-window,
+body.starry-night .bakery-window,
+body.starry-night .shop-window {
+  background: #ffe5a0;
+  box-shadow: 0 0 18px #ffe5a066;
+}
+
+body.starry-night .resident-name {
+  background: #f4e7c8;
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  body.windy .resident .hair,
+  body.windy .tree b,
+  body.windy .resident .body-shape,
+  body.windy #game::after,
+  body.rainy #game::before,
+  body.snowy #game::before,
+  body.starry-night .stars {
+    animation: none;
+  }
 }

@@ -13,17 +13,19 @@
     <div class="sky">
       <div class="sun"></div>
       <div class="moon"></div>
+      <div class="stars"></div>
+
       <div class="cloud cloud-one"></div>
       <div class="cloud cloud-two"></div>
       <div class="cloud cloud-three"></div>
+
       <div class="distant-hills"></div>
     </div>
 
     <div class="topbar">
       <div class="brand">✿ A Tiny Town <span>A little place to slow down.</span></div>
       <div class="controls">
-        <button id="time-toggle" title="Change time">☾ Evening</button>
-        <button id="weather-toggle" title="Change weather">☀ Sunny</button>
+        <button id="weather-toggle" title="Change atmosphere">☀ Sunny</button>
         <button id="music-toggle" title="Toggle ambient music">♫ Music off</button>
       </div>
     </div>
@@ -33,6 +35,7 @@
     <div class="viewport" id="viewport">
       <div class="world" id="world">
         <div class="backdrop"></div>
+
         <div class="far-houses">
           <div class="far-house fh1"></div>
           <div class="far-house fh2"></div>
@@ -47,9 +50,11 @@
 
         <section class="place apartment" data-place="apartment">
           <button class="building building-apartment" data-place="apartment">
-            <span class="roof"></span><span class="building-name">LITTLE HOMES</span>
+            <span class="roof"></span>
+            <span class="building-name">LITTLE HOMES</span>
             <span class="windows"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <span class="door"></span><span class="steps"></span>
+            <span class="door"></span>
+            <span class="steps"></span>
           </button>
           <span class="place-sign">The apartments</span>
         </section>
@@ -57,7 +62,8 @@
         <section class="place bakery" data-place="bakery">
           <button class="building building-bakery" data-place="bakery">
             <span class="awning">THE LITTLE BAKERY</span>
-            <span class="bakery-window"></span><span class="bakery-door"></span>
+            <span class="bakery-window"></span>
+            <span class="bakery-door"></span>
             <span class="bakery-roof"></span>
           </button>
           <span class="place-sign">Fresh bread every day</span>
@@ -66,7 +72,8 @@
         <section class="place flower-shop" data-place="flowers">
           <button class="building building-flowers" data-place="flowers">
             <span class="awning flower-awning">PETAL &amp; POSY</span>
-            <span class="shop-window"></span><span class="shop-door"></span>
+            <span class="shop-window"></span>
+            <span class="shop-door"></span>
             <span class="flower-roof"></span>
           </button>
           <span class="place-sign">A little flower shop</span>
@@ -83,7 +90,8 @@
 
         <section class="place corner-house" data-place="corner">
           <button class="building building-house" data-place="corner">
-            <span class="house-roof"></span><span class="house-window"></span>
+            <span class="house-roof"></span>
+            <span class="house-window"></span>
             <span class="house-door"></span>
           </button>
           <span class="place-sign">A quiet little home</span>
@@ -96,24 +104,42 @@
         <div class="flower-patch">✿　✿　✿</div>
 
         <button class="resident milo" data-character="milo" aria-label="Talk to Milo">
-          <span class="hair"></span><span class="head"></span><span class="body-shape"></span><span class="legs"></span>
+          <span class="hair"></span>
+          <span class="head"></span>
+          <span class="body-shape"></span>
+          <span class="legs"></span>
           <span class="resident-name">Milo</span>
         </button>
+
         <button class="resident poppy" data-character="poppy" aria-label="Talk to Poppy">
-          <span class="hair"></span><span class="head"></span><span class="body-shape"></span><span class="legs"></span>
+          <span class="hair"></span>
+          <span class="head"></span>
+          <span class="body-shape"></span>
+          <span class="legs"></span>
           <span class="resident-name">Poppy</span>
         </button>
+
         <button class="resident pip" data-character="pip" aria-label="Talk to Pip">
-          <span class="hair"></span><span class="head"></span><span class="body-shape"></span><span class="legs"></span>
+          <span class="hair"></span>
+          <span class="head"></span>
+          <span class="body-shape"></span>
+          <span class="legs"></span>
           <span class="resident-name">Pip</span>
         </button>
+
         <button class="resident june" data-character="june" aria-label="Talk to June">
-          <span class="hair"></span><span class="head"></span><span class="body-shape"></span><span class="legs"></span>
+          <span class="hair"></span>
+          <span class="head"></span>
+          <span class="body-shape"></span>
+          <span class="legs"></span>
           <span class="resident-name">June</span>
         </button>
 
         <div class="little-cat" title="A sleepy neighbourhood cat">🐈</div>
-        <div class="world-end">You have reached the end of this little street. ♡</div>
+
+        <div class="world-end">
+          You have reached the end of this little street. ♡
+        </div>
       </div>
     </div>
 
@@ -138,6 +164,6 @@
   </main>
 
   <script src="script.js"></script>
-<script src="music.js"></script>
+  <script src="music.js"></script>
 </body>
 </html>

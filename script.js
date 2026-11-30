@@ -356,42 +356,38 @@ function connectMovementButton(id, value) {
 connectMovementButton("#move-left", -1);
 connectMovementButton("#move-right", 1);
 
-// DAY AND NIGHT
 
-let isNight = false;
+ // ATMOSPHERES
 
-document.querySelector("#time-toggle").addEventListener("click", event => {
-  isNight = !isNight;
-
-  document.body.classList.toggle("night-mode", isNight);
-
-  event.currentTarget.textContent = isNight
-    ? "☀ Daytime"
-    : "☾ Evening";
-});
-
-// WEATHER
-
-const weatherStates = [
+const atmosphereStates = [
   { name: "☀ Sunny", className: "" },
   { name: "☁ Cloudy", className: "cloudy" },
-  { name: "☂ Rainy", className: "rainy" }
+  { name: "☂ Rainy", className: "rainy" },
+  { name: "❄ Snowy", className: "snowy" },
+  { name: "🍃 Windy", className: "windy" },
+  { name: "✦ Starry Night", className: "starry-night" }
 ];
 
-let weatherIndex = 0;
+let atmosphereIndex = 0;
 
 document.querySelector("#weather-toggle").addEventListener("click", event => {
-  weatherIndex = (weatherIndex + 1) % weatherStates.length;
+  atmosphereIndex = (atmosphereIndex + 1) % atmosphereStates.length;
 
-  document.body.classList.remove("rainy", "cloudy");
+  document.body.classList.remove(
+    "cloudy",
+    "rainy",
+    "snowy",
+    "windy",
+    "starry-night"
+  );
 
-  const weather = weatherStates[weatherIndex];
+  const atmosphere = atmosphereStates[atmosphereIndex];
 
-  if (weather.className) {
-    document.body.classList.add(weather.className);
+  if (atmosphere.className) {
+    document.body.classList.add(atmosphere.className);
   }
 
-  event.currentTarget.textContent = weather.name;
+  event.currentTarget.textContent = atmosphere.name;
 });
 
 
