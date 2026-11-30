@@ -108,31 +108,27 @@ button {
 
 @keyframes drift {
   from {
-    left: -150px;
+    translate: calc(-150px + var(--parallax-x, 0px)) 0;
   }
 
   to {
-    left: calc(100vw + 200px);
+    translate: calc(100vw + 200px + var(--parallax-x, 0px)) 0;
   }
 }
 
 .distant-hills {
   position: absolute;
   left: -5%;
-  bottom: -2px;
-
-  width: 200%;
-  height: 32%;
+  right: -5%;
+  bottom: 39%;
+  height: 34%;
 
   background:
     radial-gradient(ellipse at 15% 100%, #b5d4a1 0 35%, transparent 36%),
     radial-gradient(ellipse at 48% 100%, #a9cc98 0 38%, transparent 39%),
     radial-gradient(ellipse at 85% 100%, #b7d6a3 0 35%, transparent 36%);
 
-  background-size: 50% 100%;
-  background-repeat: repeat-x;
   pointer-events: none;
-  will-change: translate;
 }
 
 /* TOP BAR */
@@ -740,7 +736,8 @@ button {
 
 .world-end {
   position: absolute;
-  left: 4100px;
+  left: auto;
+  right: 40px;
   bottom: 28%;
   color: #59705b;
   font-size: 14px;

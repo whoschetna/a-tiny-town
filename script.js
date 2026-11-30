@@ -18,7 +18,6 @@ const closeDialogueButton = document.querySelector("#close-dialogue");
 
 const weatherButton = document.querySelector("#weather-toggle");
 
-const WORLD_WIDTH = 4400;
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 
@@ -465,7 +464,7 @@ let currentLocation = "";
 
 const parallaxLayers = [
   {
-    elements: document.querySelectorAll(".sky .distant-hills"),
+    elements: document.querySelectorAll(".world .distant-hills"),
     speed: 0.12
   },
   {
@@ -485,16 +484,10 @@ const parallaxLayers = [
 function updateParallax() {
   parallaxLayers.forEach(layer => {
     layer.elements.forEach(element => {
-      element.style.translate = `${-cameraX * layer.speed}px 0`;
-    });
-  });
-}
-
-function updateParallax() {
-  parallaxLayers.forEach(layer => {
-    layer.elements.forEach(element => {
-      element.style.translate =
-        `${-cameraX * layer.speed}px 0`;
+      element.style.setProperty(
+        "--parallax-x",
+        `${-cameraX * layer.speed}px`
+      );
     });
   });
 }
@@ -520,6 +513,17 @@ function updateLocation() {
     label = "The other end of town";
   }
 
+  const maxCamera = Math.max(
+  0,
+  world.offsetWidth - viewport.clientWidth
+);
+
+if (cameraX >= maxCamera - 2) {
+  locationLabel.textContent = "You've reached the end of our little street ♡";
+  currentLocation = "end";
+  return;
+}
+
   if (label !== currentLocation) {
     currentLocation = label;
     locationLabel.textContent = label;
@@ -527,16 +531,21 @@ function updateLocation() {
 }
 
 function moveWorld() {
-  const maxCamera = Math.max(0, WORLD_WIDTH - viewport.clientWidth);
+  const maxCamera = Math.max(
+    0,
+    world.offsetWidth - viewport.clientWidth
+  );
 
   const nextCamera = Math.max(
     0,
     Math.min(maxCamera, cameraX + direction)
   );
 
-  if (nextCamera === cameraX) return;
-
   cameraX = nextCamera;
+
+  if (cameraX <= 0 || cameraX >= maxCamera) {
+    direction = 0;
+  }
 
   world.style.transform = `translate3d(${-cameraX}px, 0, 0)`;
 
